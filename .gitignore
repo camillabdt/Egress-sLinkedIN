@@ -1,0 +1,29 @@
+# Ambiente
+.env
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dados reais / sensíveis
+original/
+originais/
+data/raw/
+data/interim/
+data/private/
+
+dataset_bronze.csv
+dataset_silver.csv
+dataset_gold.csv
+dataset_gold_anonimizado_local.csv
+
+# Temporários
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Saídas locais opcionais
+outputs/

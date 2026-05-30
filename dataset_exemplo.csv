@@ -1,0 +1,6 @@
+id_anonimo,curso,ano_conclusao,tempo_desde_conclusao,faixa_etaria,genero,estado_nascimento,categoria_cargo,tipo_instituicao,lideranca_gerencia,progressao_interna,empreendedorismo,mudanca_area
+E001,CC,2014,12,35–39,Masculino,RS,C7,Ensino/Pesquisa,Sim,Sim,Não,Não
+E002,ES,2020,6,25–29,Feminino,RS,C1,Empresa Privada de Tecnologia,Não,Sim,Não,Não
+E003,CC,2018,8,30–34,Masculino,MG,C3,Empresa Privada não Tecnológica/Outros,Não,Não,Não,Sim
+E004,ES,2019,7,30–34,Masculino,SP,C2,Empresa Privada de Tecnologia,Sim,Sim,Não,Não
+E005,ES,2015,11,35–39,Feminino,SC,C8,Empresa Privada de Tecnologia,Sim,Não,Sim,Não
