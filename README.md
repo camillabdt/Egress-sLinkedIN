@@ -1,8 +1,20 @@
 # Egressos-LinkedIn
 
-Repositório de apoio ao estudo **"Além do Diploma: uma abordagem baseada em dados para o acompanhamento de egressos em Computação"**.
+Este repositório reúne os artefatos utilizados em um estudo sobre trajetórias profissionais de egressos de cursos de Computação, com foco no acompanhamento de egressos como apoio à reflexão curricular e ao acompanhamento de cursos.
 
-Este projeto reúne notebooks, scripts e figuras utilizados para organizar, limpar, transformar e analisar dados de trajetórias profissionais de egressos, combinando registros institucionais e dados profissionais públicos. O foco é apoiar o acompanhamento de egressos, a reflexão curricular e a análise de inserção profissional em cursos de Computação.
+O estudo combina registros institucionais e dados profissionais públicos disponíveis no LinkedIn para analisar padrões de inserção profissional, categorias de atuação, indicadores de trajetória, maturidade profissional e origem geográfica dos egressos.
+
+## Objetivo do projeto
+
+O objetivo deste projeto é organizar, limpar, transformar e analisar dados de trajetórias profissionais de egressos, permitindo observar:
+
+- em quais áreas profissionais os egressos estão inseridos;
+- como os perfis de atuação se distribuem entre cursos de Computação;
+- quais sinais de trajetória aparecem nos perfis, como liderança, progressão interna, empreendedorismo e mudança de área;
+- como idade e tempo desde a conclusão se relacionam com esses indicadores;
+- como a origem geográfica contribui para compreender o alcance territorial dos cursos analisados.
+
+A proposta não é avaliar indivíduos, mas produzir análises agregadas que possam apoiar discussões sobre formação, acompanhamento de cursos e reflexão curricular.
 
 ## Estrutura do repositório
 
@@ -20,54 +32,69 @@ Este projeto reúne notebooks, scripts e figuras utilizados para organizar, limp
 
 ## Descrição dos arquivos
 
-- `01_limpeza_dataset.ipynb`: notebook utilizado para diagnóstico, limpeza inicial, conferência de inconsistências, padronização de campos e preparação da base intermediária.
-- `02_transformacao_dataset.ipynb`: notebook utilizado para transformar a base limpa, criar variáveis derivadas e estruturar a base analítica final.
-- `graficos.py`: script utilizado para gerar os gráficos do artigo em PDF a partir da base final anonimizada.
-- `dataset_exemplo.csv`: arquivo fictício com a estrutura esperada da base de entrada. Não contém dados reais.
-- `figuras/`: diretório com as figuras geradas para o artigo.
-- `.env.example`: arquivo de exemplo com variáveis de configuração local.
-- `.gitignore`: lista de arquivos e pastas que não devem ser enviados ao repositório, especialmente bases reais e arquivos sensíveis.
+- `01_limpeza_dataset.ipynb`: notebook utilizado para diagnóstico e limpeza inicial da base, incluindo verificação de inconsistências, padronização de campos e tratamento de valores ausentes.
+- `02_transformacao_dataset.ipynb`: notebook utilizado para transformar a base limpa, criar variáveis derivadas e organizar a base analítica final.
+- `graficos.py`: script responsável por gerar os gráficos utilizados no artigo a partir da base final.
+- `dataset_exemplo.csv`: base fictícia e anonimizada, criada apenas para demonstrar a estrutura esperada dos dados.
+- `figuras/`: pasta com os gráficos exportados em PDF.
+- `.env.example`: exemplo de arquivo de configuração local.
+- `.gitignore`: arquivo que impede o versionamento de dados reais, arquivos sensíveis e ambientes locais.
 
-## Dados
+## Sobre os dados
 
-Os datasets reais não são disponibilizados neste repositório porque podem conter informações pessoais, trajetórias profissionais individualizáveis, nomes, empresas, cidades pequenas, links de perfis ou outros elementos com risco de reidentificação.
+Os datasets reais utilizados no estudo não são disponibilizados neste repositório, pois podem conter informações pessoais ou trajetórias profissionais individualizáveis.
 
-Arquivos como estes devem permanecer fora do Git:
+Por esse motivo, arquivos como os listados abaixo devem permanecer apenas localmente e não devem ser enviados ao GitHub:
 
 ```text
+original/
+originais/
 dataset_bronze.csv
 dataset_silver.csv
 dataset_gold.csv
 .env
 ```
 
-Para fins de reprodutibilidade, recomenda-se disponibilizar apenas uma versão anonimizada ou agregada da base, sem nomes, links, empresas, identificadores diretos ou informações que permitam reidentificar egressos.
+O arquivo `dataset_exemplo.csv` contém apenas registros fictícios e serve para demonstrar o formato esperado da base. Ele pode ser usado para testar os scripts sem expor dados reais.
 
-## Exemplo de dataset
+## Fluxo de processamento dos dados
 
-O arquivo `dataset_exemplo.csv` mostra a estrutura esperada para uso nos scripts. Os registros são fictícios e servem apenas para teste.
+O processo adotado no projeto segue três etapas principais:
 
-Campos esperados:
+1. **Base bronze**  
+   Base inicial, contendo os dados brutos ou pouco tratados.
+
+2. **Base silver**  
+   Base intermediária, após limpeza, padronização de nomes de campos, tratamento de ausências e revisão de inconsistências.
+
+3. **Base gold**  
+   Base analítica final, com variáveis derivadas e categorias consolidadas para geração dos resultados e gráficos.
+
+Esse fluxo foi adotado para separar claramente as etapas de preparação dos dados e reduzir erros durante a análise.
+
+## Estrutura esperada do dataset
+
+O arquivo `dataset_exemplo.csv` mostra a estrutura esperada da base. Os principais campos são:
 
 | Campo | Descrição |
 |---|---|
 | `id_anonimo` | Identificador anônimo do registro |
 | `curso` | Curso do egresso, por exemplo `CC` ou `ES` |
 | `ano_conclusao` | Ano de conclusão da graduação |
-| `tempo_desde_conclusao` | Diferença entre o ano de análise e o ano de conclusão |
+| `tempo_desde_conclusao` | Tempo decorrido desde a conclusão |
 | `faixa_etaria` | Faixa etária agregada |
 | `genero` | Gênero em categoria agregada |
-| `estado_nascimento` | Unidade federativa de nascimento |
-| `categoria_cargo` | Código da categoria profissional, por exemplo `C1` a `C9` |
+| `estado_nascimento` | Estado de nascimento |
+| `categoria_cargo` | Categoria profissional atribuída ao cargo |
 | `tipo_instituicao` | Tipo de instituição de atuação |
-| `lideranca_gerencia` | Indicador binário: `Sim` ou `Não` |
-| `progressao_interna` | Indicador binário: `Sim` ou `Não` |
-| `empreendedorismo` | Indicador binário: `Sim` ou `Não` |
-| `mudanca_area` | Indicador binário: `Sim` ou `Não` |
+| `lideranca_gerencia` | Indica evidência de liderança ou gerência |
+| `progressao_interna` | Indica evidência de progressão dentro da mesma organização |
+| `empreendedorismo` | Indica evidência de atuação empreendedora |
+| `mudanca_area` | Indica evidência de mudança de área |
 
 ## Categorias de cargo
 
-As categorias utilizadas no estudo são:
+Os cargos foram agrupados em categorias amplas para permitir análise comparativa.
 
 | Código | Categoria |
 |---|---|
@@ -81,44 +108,49 @@ As categorias utilizadas no estudo são:
 | C8 | Gestão / Liderança / Empreendedorismo em Tecnologia |
 | C9 | TI geral / Suporte / Funções técnicas |
 
+## Indicadores de trajetória
+
+Além da categoria do cargo, o estudo utiliza quatro indicadores de trajetória profissional:
+
+- **Liderança/Gerência**: marcada quando há evidência explícita de coordenação, gestão, supervisão, liderança técnica, direção ou função equivalente.
+- **Progressão interna**: marcada quando há evidência de mudança para cargo superior ou ampliação de responsabilidade dentro da mesma organização.
+- **Empreendedorismo**: marcado quando há registro de atuação como fundador, cofundador, sócio, proprietário ou criação de empresa própria.
+- **Mudança de área**: marcada quando a trajetória indica transição explícita entre áreas de atuação distintas.
+
+Esses indicadores são codificados de forma conservadora. A ausência de informação no perfil é tratada como ausência de evidência observável, e não como prova de que o fenômeno não ocorreu.
+
 ## Como gerar os gráficos
 
-Com a base anonimizada no formato esperado, execute:
+Para gerar os gráficos a partir de uma base local no formato esperado:
 
 ```bash
-python graficos.py --csv dataset_gold_anonimizado.csv --out figuras
+python graficos.py --csv original/dataset_gold.csv --out figuras
 ```
 
-Caso esteja apenas testando o script com dados fictícios:
+Para testar com a base fictícia:
 
 ```bash
-python graficos.py --csv dataset_exemplo.csv --out figuras
+python graficos.py --csv dataset_exemplo.csv --out figuras_teste
 ```
 
-Os gráficos são exportados em PDF no diretório `figuras/`.
+Os gráficos são exportados em PDF.
 
-## Figuras geradas
+## Gráficos gerados
 
-O script pode gerar figuras como:
+O script `graficos.py` pode gerar:
 
 - distribuição dos egressos por período de conclusão;
 - distribuição por faixa etária e curso;
 - distribuição por gênero e curso;
-- áreas de atuação em Computação por curso;
+- distribuição das áreas de atuação em Computação por curso;
 - indicadores de trajetória profissional por curso;
 - indicadores de trajetória por período de conclusão;
-- associação entre indicadores de trajetória;
-- mapa de origem geográfica por estado de nascimento.
-
-## Cuidados éticos
-
-As análises devem ser apresentadas de forma agregada. Não devem ser publicados nomes, links de perfis, empresas, cargos extremamente específicos associados a indivíduos, identificadores pessoais ou qualquer informação que permita individualizar participantes.
-
-Antes de tornar o repositório público, revise cuidadosamente todos os arquivos versionados.
+- associação entre indicadores de trajetória profissional;
+- mapa de origem geográfica por estado de nascimento, quando a malha geográfica estiver disponível.
 
 ## Requisitos
 
-Bibliotecas principais:
+As principais bibliotecas utilizadas são:
 
 ```text
 pandas
@@ -135,15 +167,55 @@ Instalação sugerida:
 pip install pandas numpy matplotlib scipy statsmodels geopandas
 ```
 
-## Fluxo sugerido
+Caso esteja usando ambiente virtual:
 
-1. Manter o repositório privado durante a etapa de escrita e anonimização.
-2. Versionar apenas scripts, notebooks, figuras e arquivos de exemplo.
-3. Não versionar datasets reais.
-4. Criar uma base anonimizada, quando necessário.
-5. Conferir se não há nomes, links, empresas ou identificadores nos notebooks.
-6. Tornar o repositório público apenas após revisão final.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install pandas numpy matplotlib scipy statsmodels geopandas
+```
+
+## Cuidados éticos
+
+Este projeto lida com dados de trajetória profissional. Mesmo quando os dados são obtidos de fontes públicas, eles podem envolver informações pessoais ou permitir reidentificação.
+
+Por isso, este repositório não deve conter:
+
+- nomes de egressos;
+- links de perfis;
+- nomes de empresas associados a indivíduos;
+- identificadores pessoais;
+- datasets reais não anonimizados;
+- saídas de notebooks contendo registros individuais;
+- qualquer informação que permita identificar participantes.
+
+As análises devem ser apresentadas de forma agregada.
+
+## Como contribuir ou reutilizar
+
+Este repositório pode servir como referência para estudos semelhantes de acompanhamento de egressos em outros cursos ou instituições. Para reutilizar o fluxo, recomenda-se:
+
+1. criar uma base local com a mesma estrutura do `dataset_exemplo.csv`;
+2. adaptar os notebooks de limpeza e transformação;
+3. gerar uma base analítica final;
+4. executar o script de gráficos;
+5. revisar todos os resultados para garantir anonimização e agregação.
+
+## Observação sobre anonimização
+
+Antes de tornar este repositório público, é necessário revisar cuidadosamente:
+
+- notebooks;
+- outputs salvos;
+- figuras;
+- nomes de arquivos;
+- metadados;
+- datasets;
+- textos do README;
+- qualquer menção direta à instituição, participantes ou identificadores.
+
+Apenas artefatos seguros e anonimizados devem permanecer disponíveis publicamente.
 
 ## Licença
 
-A licença será definida após a etapa de anonimização e revisão dos artefatos disponibilizados.
+A licença será definida após a etapa de anonimização e revisão final dos artefatos disponibilizados.
